@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Cammah — App Demos</title>
+<style>
+:root{--bg:#0b0d12;--card:#151922;--line:#252b38;--txt:#eef1f7;--mut:#8b93a7;--acc:#7c5cff;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+header{padding:32px 20px 16px;max-width:900px;margin:auto}
+h1{font-size:28px;letter-spacing:-.5px}
+header p{color:var(--mut);margin-top:6px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:900px;margin:auto;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc)}
+main{max-width:900px;margin:auto;padding:8px 20px 60px}
+.app{display:none;animation:f .3s}.app.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{font-size:22px;margin-bottom:4px}.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+input,select{width:100%;background:#0f1219;border:1px solid var(--line);color:var(--txt);padding:11px;border-radius:10px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.btn{background:var(--acc);color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:15px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.item:last-child{border:0}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.ok{background:#22c55e22;color:var(--ok)}.warn{background:#f59e0b22;color:var(--warn)}.bad{background:#ef444422;color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:24px;display:block}.stat span{color:var(--mut);font-size:12px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dish .em{font-size:48px;text-align:center;padding:18px;background:#1c2130}
+.dish div.p{padding:12px}.dish h4{margin-bottom:4px}.dish small{color:var(--mut)}
+.dish .bt{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.cart{position:sticky;bottom:12px;margin-top:14px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.day{background:#0f1219;border:1px solid var(--line);border-radius:8px;min-height:58px;padding:4px;font-size:12px}
+.day .n{color:var(--mut)}.ex{display:block;margin-top:3px;font-size:10px;border-radius:5px;padding:2px;color:#fff}
+.tbl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.table{border-radius:14px;padding:16px;text-align:center;font-weight:600;border:2px solid}
+.free{border-color:var(--ok);color:var(--ok)}.need{border-color:var(--bad);color:var(--bad);animation:p 1.2s infinite}.busy{border-color:var(--warn);color:var(--warn)}
+@keyframes p{50%{box-shadow:0 0 0 6px #ef444433}}
+a{color:var(--acc)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+@media(max-width:520px){.tbl{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>App Demos</h1>
+<p>Built by Hamza Cammah · Web apps, AI tools & business software</p>
+</header>
+<nav id="nav">
+<button class="on" data-t="a1">📄 Contract Tracker</button>
+<button data-t="a2">🍽️ QR Ordering</button>
+<button data-t="a3">📅 Exam Planner</button>
+<button data-t="a4">🤖 AI Table Monitor</button>
+</nav>
+<main>
+
+<section class="app on" id="a1">
+<h2>Avtalsvakten</h2><p class="sub">Never miss a contract cancellation deadline. Add a contract and see live status.</p>
+<div class="stats"><div class="stat"><b id="s1">0</b><span>Contracts</span></div><div class="stat"><b id="s2">0</b><span>Due in 30 days</span></div><div class="stat"><b id="s3">0 kr</b><span>Yearly cost</span></div></div>
+<div class="card">
+<div class="row"><input id="cn" placeholder="Supplier (e.g. Telia)"><input id="cc" type="number" placeholder="Cost / month (kr)"></div>
+<div class="row"><input id="ce" type="date"><select id="cnot"><option value="1">1 month notice</option><option value="3" selected>3 months notice</option><option value="6">6 months notice</option></select></div>
+<button class="btn" onclick="addC()">+ Add contract</button>
+</div>
+<div class="card" id="clist"></div>
+</section>
+
+<section class="app" id="a2">
+<h2>QR Table Ordering</h2><p class="sub">Guest scans the QR on table 7, orders, and the kitchen gets it instantly.</p>
+<div class="menu" id="menu"></div>
+<div class="card cart"><div class="item"><span id="cartTxt">Cart is empty</span><button class="btn" onclick="order()">Order to table 7</button></div><div id="kitchen"></div></div>
+</section>
+
+<section class="app" id="a3">
+<h2>Provkoll</h2><p class="sub">Exam calendar for schools. Warns when a class has too many exams the same week.</p>
+<div class="card">
+<div class="row"><input id="en" placeholder="Subject (e.g. Math)"><input id="ed" type="date"></div>
+<button class="btn" onclick="addE()">+ Add exam</button>
+<p class="sub" id="ewarn" style="margin:12px 0 0"></p>
+</div>
+<div class="card"><div class="grid7" id="cal"></div></div>
+</section>
+
+<section class="app" id="a4">
+<h2>Bordvakt</h2><p class="sub">AI camera vision reads table status and alerts staff. Live simulation:</p>
+<div class="tbl" id="tbls"></div>
+<div class="card" style="margin-top:14px" id="alerts"><b>Staff alerts</b></div>
+<p class="sub">Full product: <a href="https://bordvakt-web.vercel.app/" target="_blank">bordvakt-web.vercel.app</a></p>
+</section>
+
+</main>
+<footer>Hamza Cammah · Also: <a href="https://morganafish.net" target="_blank">morganafish.net</a></footer>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.app').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')});
+const d0=new Date();const iso=d=>d.toISOString().slice(0,10);const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+// Contracts
+let C=[{n:'Telia Företag',c:899,e:plus(70),m:3},{n:'Office lease',c:12500,e:plus(240),m:6},{n:'Fortnox',c:399,e:plus(20),m:1}];
+function rC(){let h='',due=0,y=0;C.forEach((x,i)=>{const last=new Date(x.e);last.setMonth(last.getMonth()-x.m);const days=Math.ceil((last-d0)/864e5);y+=x.c*12;let cl='ok',t=days+' days left';if(days<0){cl='bad';t='Auto-renewed';}else if(days<=30){cl='warn';t='Cancel within '+days+' d';due++}
+h+=`<div class="item"><div><b>${x.n}</b><br><small style="color:var(--mut)">${x.c} kr/mo · ends ${x.e} · ${x.m} mo notice</small></div><span class="pill ${cl}">${t}</span></div>`});
+clist.innerHTML=h;s1.textContent=C.length;s2.textContent=due;s3.textContent=y.toLocaleString('sv')+' kr'}
+function addC(){if(!cn.value||!ce.value)return;C.push({n:cn.value,c:+cc.value||0,e:ce.value,m:+cnot.value});cn.value=cc.value='';rC()}
+ce.value=plus(150);rC();
+// QR
+const M=[['🍕','Margherita',129],['🍔','Smash Burger',149],['🥗','Caesar Salad',119],['🍝','Pasta Carbonara',139],['🌯','Chicken Wrap',109],['🥤','Fresh Lemonade',39]];let cart={};
+menu.innerHTML=M.map((m,i)=>`<div class="dish"><div class="em">${m[0]}</div><div class="p"><h4>${m[1]}</h4><small>Fresh, made to order</small><div class="bt"><b>${m[2]} kr</b><button class="btn" style="padding:8px 12px" onclick="add(${i})">Add</button></div></div></div>`).join('');
+function add(i){cart[i]=(cart[i]||0)+1;let n=0,s=0;for(const k in cart){n+=cart[k];s+=cart[k]*M[k][2]}cartTxt.textContent=n+' items · '+s+' kr'}
+function order(){if(!Object.keys(cart).length)return;const t=new Date().toLocaleTimeString('sv',{hour:'2-digit',minute:'2-digit'});kitchen.innerHTML=`<div class="item"><span>🔔 Kitchen received order · Table 7 · ${t}<br><small style="color:var(--mut)">${Object.keys(cart).map(k=>cart[k]+'× '+M[k][1]).join(', ')}</small></span><span class="pill warn">Preparing</span></div>`+kitchen.innerHTML;cart={};cartTxt.textContent='Order sent ✓';setTimeout(()=>{const p=kitchen.querySelector('.pill');if(p){p.className='pill ok';p.textContent='Served'}},4000)}
+// Exams
+let E=[{s:'Math',d:plus(3)},{s:'Swedish',d:plus(4)},{s:'English',d:plus(10)}];const col=['#7c5cff','#0ea5e9','#22c55e','#f59e0b','#ec4899'];
+function rE(){let h=['M','T','W','T','F','S','S'].map(x=>`<b style="font-size:12px;color:var(--mut)">${x}</b>`).join('');const st=new Date();st.setDate(st.getDate()-((st.getDay()+6)%7));
+for(let i=0;i<28;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=iso(d);h+=`<div class="day"><span class="n">${d.getDate()}</span>${E.filter(e=>e.d===k).map((e,j)=>`<span class="ex" style="background:${col[E.indexOf(e)%5]}">${e.s}</span>`).join('')}</div>`}
+cal.innerHTML=h;const wk={};E.forEach(e=>{const d=new Date(e.d);const w=Math.floor((d-st)/6048e5);wk[w]=(wk[w]||0)+1});const bad=Object.values(wk).some(v=>v>=3);ewarn.innerHTML=bad?'⚠️ <b style="color:var(--warn)">Warning: 3+ exams in the same week for EKO25</b>':'✓ Exam load looks balanced'}
+function addE(){if(!en.value||!ed.value)return;E.push({s:en.value,d:ed.value});en.value='';rE()}
+ed.value=plus(5);rE();
+// Bordvakt
+const S=['free','busy','need'],L={free:'Free',busy:'Eating',need:'Needs service'};let T=Array.from({length:8},()=>S[Math.floor(Math.random()*2)]);
+function rT(){tbls.innerHTML=T.map((s,i)=>`<div class="table ${s}">Table ${i+1}<br><small>${L[s]}</small></div>`).join('')}
+setInterval(()=>{const i=Math.floor(Math.random()*8);T[i]=S[Math.floor(Math.random()*3)];if(T[i]==='need'){const t=new Date().toLocaleTimeString('sv',{hour:'2-digit',minute:'2-digit',second:'2-digit'});alerts.innerHTML+=`<div class="item"><span>📱 Table ${i+1}: guest waiting for service</span><span class="pill bad">${t}</span></div>`;const it=alerts.querySelectorAll('.item');if(it.length>4)it[0].remove()}rT()},2200);rT();
+</script>
+</body>
+</html>
